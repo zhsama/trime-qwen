@@ -1,0 +1,112 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# Programmer-focused English terms layered above en_ext/en.
+#
+
+---
+name: en_programmer
+version: "2026-03-31"
+sort: by_weight
+...
+
+TypeScript	ts
+TypeScript	TypeScript
+TS	ts
+TS	TS
+JavaScript	js
+JavaScript	JavaScript
+JS	js
+JS	JS
+Node.js	nodejs
+Node.js	Node.js
+pnpm	pnpm
+npm	npm
+yarn	yarn
+bun	bun
+Vite	vite
+Webpack	webpack
+Rollup	rollup
+ESLint	eslint
+Prettier	prettier
+Biome	biome
+Vitest	vitest
+Jest	jest
+Cypress	cypress
+Playwright	playwright
+TypeORM	typeorm
+Prisma	prisma
+Tailwind	tailwind
+Tailwind CSS	tailwindcss
+React	react
+Next.js	nextjs
+Vue	vue
+Nuxt	nuxt
+Svelte	svelte
+SolidJS	solidjs
+Astro	astro
+Turborepo	turborepo
+Nx	nx
+monorepo	monorepo
+repo	repo
+repos	repos
+worktree	worktree
+worktrees	worktrees
+GitOps	gitops
+GitHub	github
+GitLab	gitlab
+pull request	pr
+pull request	PR
+pull requests	prs
+pull requests	PRs
+PR	pr
+PR	PR
+PRs	prs
+PRs	PRs
+merge request	mr
+merge request	MR
+MR	mr
+MR	MR
+LGTM	lgtm
+LGTM	LGTM
+nit	nit
+nitpick	nitpick
+rebase	rebase
+squash	squash
+cherry-pick	cherrypick
+cherry-pick	cherry-pick
+hotfix	hotfix
+rollback	rollback
+staging	staging
+prod	prod
+production	production
+CI	ci
+CI	CI
+CD	cd
+CD	CD
+API	api
+API	API
+JWT	jwt
+JWT	JWT
+SQL	sql
+SQL	SQL
+CI/CD	cicd
+CI/CD	CI/CD
+devcontainer	devcontainer
+Dockerfile	dockerfile
+docker-compose	dockercompose
+docker-compose	docker-compose
+Kubernetes	kubernetes
+k8s	k8s
+OpenAPI	openapi
+GraphQL	graphql
+RESTful	restful
+webhook	webhook
+cronjob	cronjob
+refactor	refactor
+refactors	refactors
+debugging	debugging
+traceback	traceback
+monolith	monolith
+microservice	microservice
+microservices	microservices

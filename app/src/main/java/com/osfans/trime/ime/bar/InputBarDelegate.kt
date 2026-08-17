@@ -38,6 +38,7 @@ import com.osfans.trime.ime.candidates.unrolled.window.FlexboxUnrolledCandidateW
 import com.osfans.trime.ime.core.TrimeInputMethodService
 import com.osfans.trime.ime.dependency.InputDependencyManager
 import com.osfans.trime.ime.keyboard.CommonKeyboardActionListener
+import com.osfans.trime.ime.voice.QwenVoiceController
 import com.osfans.trime.ime.keyboard.KeyBehavior
 import com.osfans.trime.ime.keyboard.KeyboardWindow
 import com.osfans.trime.ime.switches.SwitchOptionWindow
@@ -122,6 +123,11 @@ class InputBarDelegate : InputBroadcastReceiver {
         alwaysUi.updateState(newState)
     }
 
+    private fun bindVoiceButton(button: com.osfans.trime.ime.bar.ui.ToolButton) {
+        button.onPress = { QwenVoiceController.onVoicePress() }
+        button.onRelease = { _, _ -> QwenVoiceController.onVoiceRelease() }
+    }
+
     private val swipeDownHideKeyboardCallback: ((KeyBehavior) -> Unit) = { d ->
         if (d == KeyBehavior.SWIPE_DOWN) {
             service.requestHideSelf(0)
@@ -140,6 +146,8 @@ class InputBarDelegate : InputBroadcastReceiver {
                 setOnClickListener { service.requestHideSelf(0) }
                 onSwipe = swipeDownHideKeyboardCallback
             }
+            bindVoiceButton(voiceButton)
+            voiceButton.onSwipe = swipeDownHideKeyboardCallback
             clipboardUi.suggestionView.apply {
                 setOnClickListener {
                     val content = ClipboardHelper.lastBean?.text
@@ -171,6 +179,7 @@ class InputBarDelegate : InputBroadcastReceiver {
             unrollButton.apply {
                 onSwipe = swipeDownHideKeyboardCallback
             }
+            bindVoiceButton(voiceButton)
         }
     }
 

@@ -93,6 +93,9 @@ class KeyView(
 
         onRelease = { behavior, isFromLongPress ->
             Timber.d("KeyView release: label=${key.getLabel()}, behavior=$behavior, fromLongPress=$isFromLongPress")
+            key.getCode(KeyBehavior.CLICK).let { code ->
+                keyboardActionListener.onRelease(code)
+            }
             if (isFromLongPress) {
                 if (hasPopup) {
                     val triggerAction = PopupAction.TriggerAction(id)

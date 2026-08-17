@@ -7,8 +7,12 @@
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- 输入法平台名称  -->
-    <string name="app_name_release">同文输入法</string>
-    <string name="app_name_debug">同文输入法（调试）</string>
+    <string name="app_name_release">同文 Qwen</string>
+    <string name="app_name_debug">同文 Qwen（调试）</string>
+    <string name="dashscope_api_key">百炼 API Key</string>
+    <string name="dashscope_api_key_summary">用于 Qwen 实时语音识别</string>
+    <string name="dashscope_workspace_id">百炼 WorkspaceId</string>
+    <string name="dashscope_workspace_id_summary">北京 realtime 地址里的 WorkspaceId</string>
     <string name="qq_group_1">同文 QQ 群 1</string>
     <string name="qq_group_2">同文 QQ 群 2</string>
     <string name="rime_qq_group">中州韵 QQ 群</string>

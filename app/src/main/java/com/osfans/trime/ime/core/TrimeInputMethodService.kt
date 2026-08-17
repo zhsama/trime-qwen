@@ -193,6 +193,7 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
             }
         }
         InputFeedbackManager.init(this)
+        com.osfans.trime.ime.voice.QwenVoiceController.attach(this)
         registerReceiver()
         super.onCreate()
         Timber.d("onCreate")
@@ -296,6 +297,7 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
     }
 
     override fun onDestroy() {
+        com.osfans.trime.ime.voice.QwenVoiceController.detach()
         InputFeedbackManager.destroy()
         inputView = null
         recreateInputViewPrefs.forEach {
@@ -425,6 +427,9 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
             candidatesStart,
             candidatesEnd,
         )
+        if (com.osfans.trime.ime.voice.QwenVoiceController.consumeSelfSelection()) {
+            return
+        }
         cursorUpdateIndex += 1
         handleCursorUpdate(newSelStart, newSelEnd, candidatesStart, candidatesEnd, cursorUpdateIndex)
         inputView?.updateSelection(newSelStart, newSelEnd)
@@ -576,7 +581,10 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
             clearComposition()
         }
         InputFeedbackManager.finishInput()
+        com.osfans.trime.ime.voice.QwenVoiceController.onFinishInputView()
     }
+
+    fun peekComposingText(): String = composingText
 
     fun commitText(text: String) {
         val ic = currentInputConnection ?: return

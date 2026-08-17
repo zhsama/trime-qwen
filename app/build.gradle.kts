@@ -34,6 +34,12 @@ android {
         buildConfigField("String", "BUILD_COMMIT_HASH", "\"${project.buildCommitHash}\"")
         buildConfigField("String", "BUILD_GIT_REPO", "\"${project.buildGitRepo}\"")
         buildConfigField("String", "BUILD_VERSION_NAME", "\"${project.buildVersionName}\"")
+
+        externalNativeBuild {
+            cmake {
+                arguments("-DPYTHON_EXECUTABLE=/opt/homebrew/bin/python3")
+            }
+        }
     }
 
     base {
@@ -155,6 +161,7 @@ dependencies {
     implementation(libs.flexbox)
     implementation(libs.bravh)
     implementation(libs.timber)
+    implementation(libs.okhttp)
     implementation(libs.xxpermissions)
     implementation(libs.kodein.di)
     implementation(libs.snakeyaml)

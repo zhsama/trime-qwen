@@ -95,6 +95,8 @@ class AppPrefs(
             const val ASCII_SWITCH_TIPS = "ascii_switch_tips"
             const val INLINE_SUGGESTIONS = "inline_suggestions"
             const val PREFERRED_VOICE_INPUT = "preferred_voice_input"
+            const val DASHSCOPE_API_KEY = "dashscope_api_key"
+            const val DASHSCOPE_WORKSPACE_ID = "dashscope_workspace_id"
         }
 
         val inlinePreeditMode = enum(R.string.inline_preedit_mode, INLINE_PREEDIT_MODE, InlinePreeditMode.DISABLE)
@@ -109,6 +111,20 @@ class AppPrefs(
             { ctx ->
                 InputMethodUtils.voiceInputMethods().map { it.first.loadLabel(ctx.packageManager) }
             },
+        )
+
+        val dashscopeApiKey = editText(
+            R.string.dashscope_api_key,
+            DASHSCOPE_API_KEY,
+            "",
+            R.string.dashscope_api_key_summary,
+        )
+
+        val dashscopeWorkspaceId = editText(
+            R.string.dashscope_workspace_id,
+            DASHSCOPE_WORKSPACE_ID,
+            "",
+            R.string.dashscope_workspace_id_summary,
         )
     }
 

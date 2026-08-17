@@ -15,6 +15,8 @@ interface KeyboardActionListener {
      */
     fun onPress(keyEventCode: Int)
 
+    fun onRelease(keyEventCode: Int) {}
+
     fun onAction(action: KeyAction)
 
     /**

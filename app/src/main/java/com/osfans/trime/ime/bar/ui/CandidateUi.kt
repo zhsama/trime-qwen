@@ -28,13 +28,22 @@ class CandidateUi(
             visibility = View.INVISIBLE
         }
 
+    val voiceButton = ToolButton(ctx, R.drawable.ic_baseline_mic_24)
+
     override val root =
         ctx.constraintLayout {
+            add(
+                voiceButton,
+                lParams(dp(40)) {
+                    centerVertically()
+                    endOfParent()
+                },
+            )
             add(
                 unrollButton,
                 lParams(dp(40)) {
                     centerVertically()
-                    endOfParent()
+                    before(voiceButton)
                 },
             )
             add(

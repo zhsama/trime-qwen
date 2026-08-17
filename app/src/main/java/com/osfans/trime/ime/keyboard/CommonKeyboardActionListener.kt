@@ -23,6 +23,7 @@ import com.osfans.trime.data.theme.KeyActionManager
 import com.osfans.trime.data.theme.ThemeManager
 import com.osfans.trime.ime.clipboard.ClipboardWindow
 import com.osfans.trime.ime.core.TrimeInputMethodService
+import com.osfans.trime.ime.voice.QwenVoiceController
 import com.osfans.trime.ime.dependency.InputDependencyManager
 import com.osfans.trime.ime.dialog.EnabledSchemaPickerDialog
 import com.osfans.trime.ime.switches.SwitchOptionWindow
@@ -115,6 +116,15 @@ class CommonKeyboardActionListener {
                     keyPressSound(keyEventCode)
                     keyPressSpeak(keyEventCode)
                 }
+                if (keyEventCode == KeyEvent.KEYCODE_VOICE_ASSIST) {
+                    QwenVoiceController.onVoicePress()
+                }
+            }
+
+            override fun onRelease(keyEventCode: Int) {
+                if (keyEventCode == KeyEvent.KEYCODE_VOICE_ASSIST) {
+                    QwenVoiceController.onVoiceRelease()
+                }
             }
 
             override fun onAction(action: KeyAction) {
@@ -140,7 +150,7 @@ class CommonKeyboardActionListener {
                         KeyEvent.KEYCODE_SETTINGS -> handleSettings(action)
                         KeyEvent.KEYCODE_PROG_RED -> showColorPicker()
                         KeyEvent.KEYCODE_MENU -> showEnabledSchemaPicker()
-                        KeyEvent.KEYCODE_VOICE_ASSIST -> switchToVoiceInputMethod()
+                        KeyEvent.KEYCODE_VOICE_ASSIST -> { /* handled in onPress/onRelease */ }
                         else -> handleDefaultKeyAction(action)
                     }
                 }

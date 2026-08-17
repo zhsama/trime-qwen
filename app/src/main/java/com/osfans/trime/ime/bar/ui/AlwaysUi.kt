@@ -68,6 +68,7 @@ class AlwaysUi(
     val inlineSuggestionsUi = InlineSuggestionsUi(ctx)
 
     val hideKeyboardButton = ToolButton(ctx, R.drawable.ic_baseline_arrow_drop_down_24)
+    val voiceButton = ToolButton(ctx, R.drawable.ic_baseline_mic_24)
     private val rightMostButton =
         ViewAnimator(ctx).apply {
             add(hideKeyboardButton, lParams(matchParent, matchParent))
@@ -98,7 +99,7 @@ class AlwaysUi(
             },
         )
         add(
-            rightMostButton,
+            voiceButton,
             lParams(rightWidth, rightHeight) {
                 endOfParent()
                 centerVertically()
@@ -108,8 +109,7 @@ class AlwaysUi(
             animator,
             lParams(matchConstraints, matchParent) {
                 after(leftMostButton)
-                before(rightMostButton)
-                endOfParent()
+                before(voiceButton)
                 centerVertically()
             },
         )
